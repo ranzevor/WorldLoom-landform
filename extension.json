@@ -1,0 +1,121 @@
+{
+  "schema": "worldloom.extension/1",
+  "id": "landform",
+  "version": "8.0.0",
+  "title": "体素地表 · 球面、街区与剖切",
+  "requires": [
+    {
+      "id": "groundcodec",
+      "version": "1.1.0"
+    }
+  ],
+  "runtime": {
+    "provides": {
+      "calculation": [
+        "volume.column.v2",
+        "volume.top.v2",
+        "volume.biome.v2",
+        "volume.material.v2",
+        "volume.overlay.v3",
+        "volume.edit.v3"
+      ]
+    }
+  },
+  "calculations": [
+    {
+      "id": "volume.column",
+      "version": 2,
+      "provider": "volume.column.v2",
+      "description": "从地形约束、水热条件和海平面拟合体素列，生成植被、建筑、桥面、道路与地下结构。",
+      "inputs": [
+        "u",
+        "v",
+        "basis",
+        "temperature",
+        "rainfall",
+        "seed",
+        "width",
+        "rise",
+        "sea"
+      ],
+      "profile": "typed",
+      "tests": []
+    },
+    {
+      "id": "volume.top",
+      "version": 2,
+      "provider": "volume.top.v2",
+      "description": "读取体素列的地表高程。",
+      "inputs": [
+        "column",
+        "rise"
+      ],
+      "profile": "typed",
+      "tests": []
+    },
+    {
+      "id": "volume.biome",
+      "version": 2,
+      "provider": "volume.biome.v2",
+      "description": "读取自然生境或土地用途编号。",
+      "inputs": [
+        "column"
+      ],
+      "profile": "typed",
+      "tests": []
+    },
+    {
+      "id": "volume.material",
+      "version": 2,
+      "provider": "volume.material.v2",
+      "description": "读取指定高度的体素材质，含建筑与架空通道。编号零表示空气。",
+      "inputs": [
+        "column",
+        "level",
+        "u",
+        "v",
+        "width"
+      ],
+      "profile": "typed",
+      "tests": []
+    },
+    {
+      "id": "volume.overlay",
+      "version": 3,
+      "provider": "volume.overlay.v3",
+      "description": "在任意水平截面读取按区块和位置索引的材质改动。",
+      "inputs": [
+        "material",
+        "level",
+        "u",
+        "v",
+        "width",
+        "root"
+      ],
+      "profile": "typed",
+      "tests": []
+    },
+    {
+      "id": "volume.edit",
+      "version": 3,
+      "provider": "volume.edit.v3",
+      "description": "写入分页体素改动并返回新资源根。零挖空，负一恢复原貌。",
+      "inputs": [
+        "root",
+        "x",
+        "level",
+        "z",
+        "material",
+        "width"
+      ],
+      "profile": "typed",
+      "tests": []
+    }
+  ],
+  "surfaces": {
+    "explore": {
+      "api": "worldloom.surface/1",
+      "module": "mount.js"
+    }
+  }
+}
